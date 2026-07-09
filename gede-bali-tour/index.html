@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gede Bali Tour</title>
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inconsolata:wght@200..900&family=Indie+Flower&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+NO:wght@100..400&display=swap"
+    rel="stylesheet" />
+
+  <!-- feather icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- My style.css -->
+  <link rel="stylesheet" href="./file-css/style.css" />
+
+  <!-- Alpine JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- App -->
+  <script src="./src/app.js"></script>
+
+</head>
+
+<body>
+  <!-- navbar start -->
+  <nav class="navbar" x-data>
+    <a href="#" class="navbar-logo">Gede Ba<span>li TOUR</span></a>
+    <div class="navbar-nav">
+      <a href="#home">HOME</a>
+      <a href="#about">About US</a>
+      <a href="#tourpackages">Tour Packages</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <div class="navbar-extra">
+      <a href="" id="search-btn"><i data-feather="search"></i></a>
+      <a href="" id="shopping-btn">
+        <i data-feather="shopping-cart"></i>
+        <span class="quantity-badge" x-show="$store.cart.quantity" x-text="$store.cart.quantity"></span>
+      </a>
+      <a href="" id="hamburger-menu"><i data-feather="menu"></i></a>
+    </div>
+
+    <!-- search form start -->
+    <div class="search-form">
+      <input type="search" name="search" id="search-box" placeholder="search here...">
+      <label for="search-box"><i data-feather="search"></i></label>
+    </div>
+    <!-- search form end -->
+
+    <!-- shopping cart start -->
+    <div class="shopping-cart">
+      <template x-for="(item, index) in $store.cart.items" x-key="index">
+        <div class="cart-item">
+          <img :src="`./img/${item.img}`" :alt="item.name">
+          <div class="item-detail">
+            <h3 x-text="item.name"></h3>
+            <div class="item-price">
+              <span x-text="rupiah(item.price)"> &times;</span>
+              <button id="remove" @click="$store.cart.remove(item.id)">&minus;</button>
+              <span x-text="item.quantity"></span>
+              <button id="add" @click="$store.cart.add(item)">&plus;</button> &equals;
+              <span x-text="rupiah(item.total)"></span>
+            </div>
+          </div>
+          <!-- <i data-feather="trash-2" class="remove-item"></i> -->
+        </div>
+      </template>
+      <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem;">Cart Is Empaty</h4>
+      <h4 x-show="$store.cart.items.length">Total : <span x-text="rupiah($store.cart.total)"></span></h4>
+
+      <div class="form-container">
+        <form action="" id="checkoutForm" x-show="$store.cart.items.length">
+          <h5>Customer Detail</h5>
+
+          <label for="name">
+            <span>Name</span>
+            <input type="text" name="name" id="name">
+          </label>
+
+          <label for="email">
+            <span>Email</span>
+            <input type="email" name="email" id="email">
+          </label>
+
+          <label for="phone">
+            <span>Phone</span>
+            <input type="number" name="phone" id="phone" autocomplete="off">
+          </label>
+
+          <button type="submit" class="checkout-btn" id="checkout-btn" value="checkout">Checkout</button>
+        </form>
+        <!-- belum selesai style form checkout -->
+      </div>
+    </div>
+    <!-- shopping cart end -->
+
+  </nav>
+  <!-- navbar end -->
+
+  <!-- hero-section -->
+  <section class="hero" id="hero">
+    <main id="home" class="content">
+      <h1>
+        Enjoy the Beauty of Bali with a Flexible and Comfortable Pri<span>vate Tour, Guided by a Professional Local
+          Driver</span>
+      </h1>
+      <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Possimus, facere! Id magnam similique amet commodi
+        consequatur, repellat possimus non. Sequi?</p>
+      <a href="" class="cta">Book Now</a>
+    </main>
+  </section>
+
+  <!-- about us section start -->
+  <section class="about" id="about">
+    <h2>About <span>US</span></h2>
+
+    <div class="row">
+      <div class="about-img">
+        <img src="../image/02sawah.jpg" alt="Tentang Kami">
+      </div>
+      <div class="content-about">
+        <h3>
+          Kenapa Memilih Ge<span>de Bali Tour kami</span>
+        </h3>
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quos nam quas ullam. A voluptatibus dignissimos,
+          provident iusto sint voluptas amet optio ipsum aliquam labore delectus cum similique. Voluptatem, quos autem.
+        </p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti omnis et perspiciatis quae molestiae
+          laboriosam fugiat dicta doloremque quia repellendus.</p>
+      </div>
+    </div>
+  </section>
+  <!-- about us section end -->
+
+  <!-- menu section start -->
+  <section id="tourpackages" class="product" x-data="products">
+    <h2>Tour pac<span>kages</span></h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni quis sint qui velit non excepturi, nisi expedita
+      et.</p>
+    <div class="row">
+      <template x-for="(item, index) in items" x-key="index">
+        <div class="product-card">
+          <div class="product-icons">
+            <a href="#" @click.prevent="$store.cart.add(item)">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#shopping-cart" />
+              </svg>
+            </a>
+            <a href="#" class="item-detail-btn-bedugul">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#eye" />
+              </svg>
+            </a>
+          </div>
+          <div class="product-img">
+            <img :src="`./img/${item.img}`" :alt="item.name">
+          </div>
+          <div class="product-content">
+            <h3 x-text="item.name"></h3>
+            <div class="product-star">
+              <svg width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#star" />
+              </svg>
+              <svg width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#star" />
+              </svg>
+              <svg width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#star" />
+              </svg>
+              <svg width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#star" />
+              </svg>
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <use href="./img/feather-sprite.svg#star" />
+              </svg>
+            </div>
+            <div class="product-price">
+              <span x-text="rupiah(item.price)"></span>
+              <!--Star From: IDR 650.000 <span>IDR 850.000</span> / car( max 6 persons ) Star Tour: 08.30 -->
+            </div>
+            <div class="product-price">
+              <p>Per-car( max 6 persons ) Star Tour: 08.30</p>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
+  <!-- menu section end -->
+
+  <!-- section gallery start -->
+  <section id="gallery" class="galleryy">
+    <h2>My Ga<span>llery</span></h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni quis sint qui velit non excepturi, nisi expedita
+      et.</p>
+
+    <div class="container">
+      <div class="gallery">
+        <span style="--i:1;"><img src="https://picsum.photos/id/101/400/300" alt="1"></span>
+        <span style="--i:2;"><img src="https://picsum.photos/id/102/400/300" alt="2"></span>
+        <span style="--i:3;"><img src="https://picsum.photos/id/103/400/300" alt="3"></span>
+        <span style="--i:4;"><img src="https://picsum.photos/id/104/400/300" alt="4"></span>
+        <span style="--i:5;"><img src="https://picsum.photos/id/106/400/300" alt="5"></span>
+        <span style="--i:6;"><img src="https://picsum.photos/id/107/400/300" alt="6"></span>
+        <span style="--i:7;"><img src="https://picsum.photos/id/108/400/300" alt="7"></span>
+        <span style="--i:8;"><img src="https://picsum.photos/id/109/400/300" alt="8"></span>
+      </div>
+    </div>
+    <div class="container1">
+      <div class="gallery1">
+        <span style="--i:1;"><img src="https://picsum.photos/id/101/400/300" alt="1"></span>
+        <span style="--i:2;"><img src="https://picsum.photos/id/102/400/300" alt="2"></span>
+        <span style="--i:3;"><img src="https://picsum.photos/id/103/400/300" alt="3"></span>
+        <span style="--i:4;"><img src="https://picsum.photos/id/104/400/300" alt="4"></span>
+        <span style="--i:5;"><img src="https://picsum.photos/id/106/400/300" alt="5"></span>
+        <span style="--i:6;"><img src="https://picsum.photos/id/107/400/300" alt="6"></span>
+        <span style="--i:7;"><img src="https://picsum.photos/id/108/400/300" alt="7"></span>
+        <span style="--i:8;"><img src="https://picsum.photos/id/109/400/300" alt="8"></span>
+      </div>
+    </div>
+  </section>
+  <!-- section gallery end -->
+
+  <!-- section contact start -->
+  <section id="contact" class="contact">
+    <h2>Contact <span>Kami</span></h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni quis sint qui velit non excepturi, nisi expedita
+      et.</p>
+    <div class="row">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1010291.3899489322!2d115.07157704999997!3d-8.455471400000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd141d3e8100fa1%3A0x24910fb14b24e690!2sBali!5e0!3m2!1sid!2sid!4v1777985271923!5m2!1sid!2sid"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="maps"></iframe>
+      <form action="">
+        <div class="input-group">
+          <i data-feather="user"></i>
+          <input type="text" name="text" placeholder="nama">
+        </div>
+        <div class="input-group">
+          <i data-feather="mail"></i>
+          <input type="email" name="email" placeholder="email">
+        </div>
+        <div class="input-group">
+          <i data-feather="phone"></i>
+          <input type="number" name="number" placeholder="phone number">
+        </div>
+        <button class="btn" type="submit">Kirim Pesan</button>
+      </form>
+    </div>
+  </section>
+  <!-- section contact end -->
+
+  <!-- footer start -->
+  <footer>
+    <div class="socials">
+      <a href=""><i data-feather="instagram"></i></a>
+      <a href=""><i data-feather="twitter"></i></a>
+      <a href=""><i data-feather="facebook"></i></a>
+    </div>
+    <div class="links">
+      <a href="#home">HOME</a>
+      <a href="#about">About US</a>
+      <a href="#tourpackages">Tour Packages</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <div class="credit">
+      <p>
+        Created by
+        <a href="">Angga Adi Saputra</a>. | &copy; 2026
+      </p>
+    </div>
+  </footer>
+  <!-- footer end -->
+
+  <!-- item detail bedugul start -->
+  <!-- <div class="modal bedugull" id="item-detail-modal-bedugul">
+    <div class="modal-container">
+      <a href="#" class="close-icon bedugul"><i data-feather="x-circle"></i></a>
+      <div class="modal-content">
+        <img src="../website_kopi/picture/01bedugul.jpg" alt="bedugul bali">
+        <div class="product-content">
+          <h3>Bedugul Bali</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis blanditiis laudantium totam eligendi
+            consectetur explicabo voluptatum impedit pariatur possimus ducimus?</p>
+          <div class="product-star">
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star"></i>
+          </div>
+          <div class="product-price">
+            <p>Star From: IDR 650.000 <span>IDR 850.000</span> / car( max 6 persons ) Star Tour: 08.30</p>
+          </div>
+          <a href="">
+            <i data-feather="shopping-cart"></i><span>Add to cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <!-- item detail bedugul end -->
+
+  <!-- item detail ubud start -->
+  <!-- <div class="modal ubudd" id="item-detail-modal-ubud">
+    <div class="modal-container">
+      <a href="#" class="close-icon ubud"><i data-feather="x-circle"></i></a>
+      <div class="modal-content">
+        <img src="../website_kopi/picture/02ubud.jpg" alt="ubud bali">
+        <div class="product-content">
+          <h3>Ubud Bali</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis blanditiis laudantium totam eligendi
+            consectetur explicabo voluptatum impedit pariatur possimus ducimus?</p>
+          <div class="product-star">
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star"></i>
+          </div>
+          <div class="product-price">
+            <p>Star From: IDR 450.000 <span>IDR 650.000</span> / car( max 6 persons ) Star Tour: 08.30</p>
+          </div>
+          <a href="">
+            <i data-feather="shopping-cart"></i><span>Add to cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <!-- <div class="modal templee" id="item-detail-modal-temple">
+    <div class="modal-container">
+      <a href="#" class="close-icon temple"><i data-feather="x-circle"></i></a>
+      <div class="modal-content">
+        <img src="../website_kopi/picture/03lempuyang.jpg" alt="pura lempuyang bali">
+        <div class="product-content">
+          <h3>Pura Lempuyang Bali</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis blanditiis laudantium totam eligendi
+            consectetur explicabo voluptatum impedit pariatur possimus ducimus?</p>
+          <div class="product-star">
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star"></i>
+          </div>
+          <div class="product-price">
+            <p>Star From: IDR 800.000 <span>IDR 1.000.000</span> / car( max 6 persons ) Star Tour: 08.30</p>
+          </div>
+          <a href="">
+            <i data-feather="shopping-cart"></i><span>Add to cart</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <!-- item detail ubud end -->
+
+  <!-- feather icons -->
+  <script>
+    feather.replace();
+  </script>
+
+  <!-- My JavaScript -->
+  <script src="../file-js/script.js"></script>
+</body>
+
+</html>
+<!-- belum selesai. -->
